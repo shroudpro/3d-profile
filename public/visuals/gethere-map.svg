@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <radialGradient id="ambient"><stop stop-color="#86c9c2" stop-opacity=".35"/><stop offset="1" stop-color="#0c0c0c" stop-opacity="0"/></radialGradient>
+    <linearGradient id="silver" x2=".85" y2="1"><stop stop-color="#fff"/><stop offset=".4" stop-color="#d7e2ea"/><stop offset="1" stop-color="#788390"/></linearGradient>
+    <linearGradient id="fabric" x1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#dfdce9"/><stop offset="1" stop-color="#918ba6"/></linearGradient>
+    <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#41404e"/><stop offset=".55" stop-color="#16141d"/><stop offset="1" stop-color="#252530"/></linearGradient>
+    <linearGradient id="accent" x2="1" y2="1"><stop stop-color="#d7e2ea"/><stop offset=".5" stop-color="#86c9c2"/><stop offset="1" stop-color="#64319b"/></linearGradient>
+    <filter id="shadow" x="-70%" y="-70%" width="240%" height="240%"><feDropShadow dx="0" dy="24" stdDeviation="24" flood-color="#000" flood-opacity=".55"/></filter>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="20"/></filter>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#d7e2ea" stroke-opacity=".05"/></pattern>
+  </defs>
+  <rect width="1200" height="800" fill="#0f0f13"/>
+  <rect width="1200" height="800" fill="url(#grid)"/>
+  <ellipse cx="600" cy="432" rx="600" ry="560" fill="url(#ambient)"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#d7e2ea" text-anchor="middle">
+    <text x="600" y="155" font-size="56" font-weight="800" letter-spacing="-2">FAIRER FOR EVERYONE</text>
+    <text x="600" y="195" font-size="18" fill="#aeb0bf" letter-spacing="4">MULTI-ORIGIN / ROUTE CONCEPT</text>
+  </g>
+  
+  <rect x="260" y="265" width="680" height="360" rx="34" fill="url(#glass)" stroke="#86c9c2" stroke-opacity=".42" filter="url(#shadow)"/>
+  <g stroke="#d7e2ea" stroke-opacity=".08"><path d="M320 350H880M320 445H880M320 540H880M430 300V590M600 300V590M770 300V590"/></g>
+  <path d="M370 365Q485 380 600 445M830 365Q715 415 600 445M400 545Q500 515 600 445M810 535Q710 490 600 445" fill="none" stroke="#86c9c2" stroke-width="6" stroke-linecap="round"/>
+  <g fill="#d7e2ea"><circle cx="370" cy="365" r="14"/><circle cx="830" cy="365" r="14"/><circle cx="400" cy="545" r="14"/><circle cx="810" cy="535" r="14"/></g>
+  <circle cx="600" cy="445" r="24" fill="url(#silver)" stroke="#86c9c2" stroke-width="6"/>
+  <g font-family="Segoe UI, Arial, sans-serif" text-anchor="middle"><rect x="395" y="660" width="410" height="56" rx="28" fill="#18151f" stroke="#86c9c2" stroke-opacity=".7"/><text x="600" y="695" fill="#d7e2ea" font-size="18" letter-spacing="3">EXPLAINABLE GROUP RECOMMENDATIONS</text></g>
+  <g fill="#d7e2ea" font-family="Segoe UI, Arial, sans-serif" font-size="14" letter-spacing="3"><text x="50" y="760" opacity=".4">SHROUD / PROJECT VISUAL</text></g>
+</svg>

@@ -28,7 +28,7 @@ npm run preview
 - About：四个原始 3D 装饰物、滚动逐字显现的介绍文字。
 - Expertise：白色圆角面板和四项技术专长。
 - 首页 Projects：三个精选项目，卡片采用 40/60 图片布局，滚动时缩放并堆叠。
-- All Works：导航“所有作品”进入 `/works/`，按素材顺序展示全部九个作品，每三张组成独立堆叠，共用首页的卡片与详情弹窗。
+- All Works：导航“所有作品”进入 `/works/`，按素材顺序展示全部十四个作品，每三张组成独立堆叠，共用首页的卡片与详情弹窗。
 
 主视觉、3D 装饰和 Kanit 300–900 字体均已保存至 `public/`，运行时不依赖图片 CDN 或 Google Fonts。项目配图为按真实功能绘制的 SVG 工作流与主题视觉，存放于 `public/visuals/`。减少动态效果的系统偏好会停用磁吸、滚动位移、渐显与缩放。
 
@@ -36,11 +36,11 @@ npm run preview
 
 ## 按钮与内容
 
-“联系我”打开邮件、GitHub 和咨询草稿入口；邮件为素材中公开的 `shroudmail233@Gmail.com`，GitHub 为 `shroudpro`。草稿支持字段校验和复制。“查看项目”打开项目介绍、技术栈、功能、状态和配图，Quartus MCP 与 Coolearn 提供公开仓库入口。素材缺少的状态与技术栈不显示空白字段。
+“联系我”打开邮件、GitHub 和咨询草稿入口；邮件为素材中公开的 `shroudmail233@Gmail.com`，GitHub 为 `shroudpro`。草稿支持字段校验和复制。“查看项目”打开项目介绍、技术栈、功能、状态和配图，Evo-Fit、Health Quest、Quartus MCP、Gethere、Paper2PPT Agent、Coolearn 与 Study Monitor 提供公开仓库入口。素材缺少的状态与技术栈不显示空白字段。
 
-三个精选项目为 Wardrobe、数学建模 AI 工作流、Quartus MCP。Wardrobe 按用户明确确认的“自主开发”展示。素材中待确认的院校、工作年限、项目周期和量化成果均未写入页面。3D 人物作为网站视觉角色保留。
+三个精选项目为 Evo-Fit、跨模态上下文语音识别研究（IEEE ICME 2027 双盲审稿期脱敏展示）、Health Quest。Evo-Fit 标明全国人工智能应用创新大赛省一等奖（队长 / 核心推进者，国赛筹备中）。素材中待确认的院校、工作年限、项目周期和量化成果均未写入页面。3D 人物作为网站视觉角色保留。
 
-所有作品页另包含 Talk Kids、ContractAI、Coolearn、AI PPT Generator、Study Monitor、纹生万象。内容仅依据素材文档，未加入归属未确认的第三方源码链接。`Project` 使用稳定 ID 和精选标记，统一维护两页内容。
+所有作品页另包含 Quartus MCP、FactoryVerse、Gethere、Mrite · 数学建模 AI 工作流、Paper2PPT Agent、Wardrobe、Talk Kids、ContractAI、Coolearn、Study Monitor、纹生万象。Wardrobe 与 Talk Kids 未加入归属未确认的第三方源码链接。`Project` 使用稳定 ID 和精选标记，统一维护两页内容。
 
 可编辑的文案、服务和项目资料位于 `src/data.ts`；布局和视觉样式位于 `src/styles.css`。
 
@@ -54,7 +54,7 @@ npm run visuals:build
 
 下载命令读取 `docs/brief.txt` 中原始 URL。优化命令需要 FFmpeg，保留原文件备份，生成 420×270 动画和静态预览。FFmpeg 不在 PATH 时可设置 `FFMPEG_PATH`。
 
-首页的 21 个展示槽复用精选项目的九张 SVG；所有作品共使用二十七张主题视觉，构建时自动生成。原模板素材保留在工作区，发布包只包含当前页面使用的素材。
+首页的 21 个展示槽复用精选项目的九张 SVG；所有作品共使用四十二张主题视觉，构建时自动生成。原模板素材保留在工作区，发布包只包含当前页面使用的素材。
 
 Vite 构建两个 HTML 入口，让 `/`、`/works/` 均可直接访问和刷新。发布脚本按当前构建 manifest 收集两页所需的 JS、CSS 和共享资源，避免复制旧的构建文件。
 

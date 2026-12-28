@@ -10,7 +10,34 @@ from playwright.sync_api import Page, expect, sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "artifacts"
 VIEWPORTS = [(320, 640), (390, 844), (768, 1024), (1024, 768), (1472, 1080), (1920, 1080)]
-PROJECT_NAMES = ["Wardrobe · AI 衣橱", "数学建模 AI 工作流", "Quartus MCP", "Talk Kids", "ContractAI · 合同智审", "Coolearn 智能学习平台", "AI PPT Generator", "Study Monitor", "纹生万象—传统文化设计平台"]
+PROJECT_NAMES = [
+    "Evo-Fit · 3D 健康 AI Agent",
+    "跨模态上下文语音识别研究",
+    "Health Quest",
+    "Quartus MCP",
+    "FactoryVerse",
+    "Gethere",
+    "Mrite · 数学建模 AI 工作流",
+    "Paper2PPT Agent",
+    "Wardrobe · AI 衣橱",
+    "Talk Kids",
+    "ContractAI · 合同智审",
+    "Coolearn 智能学习平台",
+    "Study Monitor",
+    "纹生万象—传统文化设计平台",
+]
+EXPECTED_REPOS = {
+    "Evo-Fit · 3D 健康 AI Agent": "https://github.com/shroudpro/EvoFit",
+    "Health Quest": "https://github.com/shroudpro/Personal-health-check",
+    "Quartus MCP": "https://github.com/shroudpro/Quartus-MCP",
+    "Gethere": "https://github.com/shroudpro/Gathere",
+    "Paper2PPT Agent": "https://github.com/shroudpro/paper2ppt",
+    "Coolearn 智能学习平台": "https://github.com/shroudpro/Coolearn",
+    "Study Monitor": "https://github.com/shroudpro/study-monitor",
+}
+NO_STATUS = {"Coolearn 智能学习平台", "纹生万象—传统文化设计平台"}
+NO_TECH = {"纹生万象—传统文化设计平台"}
+BLIND_FORBIDDEN = ["When Do More Hypotheses Help", "Earnings-21", "SlideSpeech", "DSTC2", "Parakeet", "ROVER-Ctx", "ROVER-Std", "Qwen2.5"]
 
 
 def scroll_to(page: Page, position: float) -> None:
@@ -88,11 +115,11 @@ def verify(page: Page, url: str) -> dict:
     assert abs(cards[0]["top"] - 128) < 1 and abs(cards[1]["top"] - 156) < 1
     assert cards[0]["scale"] < 0.99 and cards[1]["scale"] < 1
     results["interactions"]["sticky_stack"] = cards
-    page.get_by_role("button", name="查看项目：Quartus MCP", exact=True).click()
+    page.get_by_role("button", name="查看项目：Evo-Fit · 3D 健康 AI Agent", exact=True).click()
     expect(page.get_by_role("dialog")).to_be_visible()
     assert page.locator(".project-dialog-gallery img").count() == 3
-    expect(page.locator(".project-status")).to_have_text("Alpha")
-    expect(page.locator(".repository-link")).to_have_attribute("href", "https://github.com/shroudpro/Quartus-MCP")
+    expect(page.locator(".project-status")).to_have_text("省一等奖 · 国赛筹备中")
+    expect(page.locator(".repository-link")).to_have_attribute("href", "https://github.com/shroudpro/EvoFit")
     page.screenshot(path=str(OUTPUT / "project-detail-personalized.png"))
     page.keyboard.press("Escape")
     expect(page.get_by_role("dialog")).not_to_be_visible()
@@ -146,13 +173,15 @@ def verify_works(page: Page, url: str) -> dict:
         assert page.title() == "所有作品 — Shroud"
         expect(page.locator("h1")).to_have_text("All Works")
         assert page.locator(".project-name h3").all_text_contents() == PROJECT_NAMES
-        assert page.locator(".project-stack").count() == 3
+        assert page.locator(".project-stack").count() == 5
         expect(page.locator("nav a[aria-current='page']")).to_have_text("所有作品")
         assert page.locator(".hero-nav").evaluate("nav => [...nav.children].every(item => {const b=item.getBoundingClientRect(); return b.left >= 0 && b.right <= innerWidth;})"), f"Navigation clipped at {width}px"
         page.screenshot(path=str(OUTPUT / f"works-start-{width}.png"))
-        for index in range(9):
-            stack = page.locator(".project-stack").nth(index // 3)
-            assert stack.locator(".project-slot").count() == 3
+        for index in range(len(PROJECT_NAMES)):
+            stack_index = index // 3
+            stack = page.locator(".project-stack").nth(stack_index)
+            expected_slots = min(3, len(PROJECT_NAMES) - stack_index * 3)
+            assert stack.locator(".project-slot").count() == expected_slots
             stack_top = stack.evaluate("element => element.getBoundingClientRect().top + scrollY")
             slot = page.locator(".project-slot").nth(index)
             slot_height = slot.evaluate("element => element.offsetHeight")
@@ -165,15 +194,18 @@ def verify_works(page: Page, url: str) -> dict:
             assert button.evaluate("button => {const b=button.getBoundingClientRect(); return b.top >= 0 && b.bottom <= innerHeight;}"), f"Project button unreachable at {width}px"
             expect(card.locator("img").first).to_have_js_property("complete", True)
             assert not page.evaluate("document.documentElement.scrollWidth > innerWidth"), f"Works page overflow at {width}px"
-            if index in (3, 6, 8):
+            if index in (0, 1, 2, 4, 5, 7, 13):
                 page.screenshot(path=str(OUTPUT / f"works-{index + 1:02}-{width}.png"))
         broken = page.locator("img").evaluate_all("images => images.filter(image => !image.complete || image.naturalWidth === 0).map(image => image.src)")
         assert not broken, f"Works images failed at {width}px: {broken}"
-        results["viewports"].append({"width": width, "height": height, "project_count": 9, "stack_count": 3, "broken_images": broken})
-        logging.info("All nine works checked at %spx", width)
+        results["viewports"].append({"width": width, "height": height, "project_count": len(PROJECT_NAMES), "stack_count": 5, "broken_images": broken})
+        logging.info("All %s works checked at %spx", len(PROJECT_NAMES), width)
 
     page.set_viewport_size({"width": 1472, "height": 1080})
     page.goto(works_url, wait_until="networkidle")
+    page_text = page.inner_text("body")
+    for token in BLIND_FORBIDDEN:
+        assert token not in page_text, f"Double-blind forbidden token leaked on /works/: {token}"
     for index, name in enumerate(PROJECT_NAMES):
         stack = page.locator(".project-stack").nth(index // 3)
         stack_top = stack.evaluate("element => element.getBoundingClientRect().top + scrollY")
@@ -184,15 +216,19 @@ def verify_works(page: Page, url: str) -> dict:
         expect(page.get_by_role("dialog")).to_be_visible()
         expect(page.locator("#dialog-title")).to_have_text(name)
         assert page.locator(".project-dialog-gallery img").count() == 3
-        if index in (5, 6, 8):
+        if name in NO_STATUS:
             assert page.locator(".project-status").count() == 0
-        if index in (6, 8):
+        if name in NO_TECH:
             assert page.locator(".technology-list").count() == 0
-        if index == 3:
+        if name in EXPECTED_REPOS:
+            expect(page.locator(".repository-link")).to_have_attribute("href", EXPECTED_REPOS[name])
+        else:
             assert page.locator(".repository-link").count() == 0
-        if index == 5:
-            expect(page.locator(".repository-link")).to_have_attribute("href", "https://github.com/shroudpro/Coolearn")
-        if index in (3, 8):
+        if name == "跨模态上下文语音识别研究":
+            dialog_text = page.locator("dialog").inner_text()
+            for token in BLIND_FORBIDDEN:
+                assert token not in dialog_text, f"Double-blind forbidden token leaked in dialog: {token}"
+        if index in (1, 2, 7, 12, 13):
             page.screenshot(path=str(OUTPUT / f"works-detail-{index + 1:02}.png"))
         expect(page.get_by_role("button", name="关闭弹窗", exact=True)).to_be_focused()
         page.keyboard.press("Tab")
@@ -213,7 +249,7 @@ def verify_works(page: Page, url: str) -> dict:
     expect(page.locator(".contact-links a").first).to_have_attribute("href", "mailto:shroudmail233@Gmail.com")
     page.keyboard.press("Escape")
     page.reload(wait_until="networkidle")
-    assert page.locator(".project-card").count() == 9
+    assert page.locator(".project-card").count() == len(PROJECT_NAMES)
     page.get_by_role("link", name="↖ 返回首页", exact=True).first.click()
     expect(page).to_have_url(url.rstrip("/") + "/")
     assert page.locator(".project-card").count() == 3
@@ -222,7 +258,7 @@ def verify_works(page: Page, url: str) -> dict:
     page.go_back(wait_until="networkidle")
     assert page.locator(".project-card").count() == 3
     page.go_forward(wait_until="networkidle")
-    assert page.locator(".project-card").count() == 9
+    assert page.locator(".project-card").count() == len(PROJECT_NAMES)
     page.get_by_role("navigation").get_by_role("link", name="精选作品", exact=True).click()
     expect(page).to_have_url(url.rstrip("/") + "/#projects")
     assert page.locator(".project-card").count() == 3
@@ -257,7 +293,7 @@ def main() -> None:
                 assert first == second
                 results["interactions"]["reduced_motion"] = {"static_previews": True, "text_visible": True, "scroll_motion_disabled": True}
                 page.goto(args.url.rstrip("/") + "/works/", wait_until="networkidle")
-                assert page.locator(".project-card").count() == 9
+                assert page.locator(".project-card").count() == len(PROJECT_NAMES)
                 assert page.locator(".project-card").evaluate_all("cards => cards.every(card => new DOMMatrix(getComputedStyle(card).transform).m11 === 1)")
                 results["all_works"]["reduced_motion"] = {"cards_visible": True, "scale_disabled": True}
             finally:

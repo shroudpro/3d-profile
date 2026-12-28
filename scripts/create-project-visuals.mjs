@@ -67,7 +67,7 @@ for (let i = 0; i < 6; i++) {
 }
 const wardrobeLibrary = scene('YOUR CLOSET', 'EDIT / ORGANIZE / COMBINE', '#d294b5', `${closet}${pill('A WORKFLOW FOR EVERY LOOK', 655, '#c792d8')}`);
 
-const modelingCover = scene('MODELING', 'FROM QUESTION TO PAPER', '#b299ff', `
+const modelingCover = scene('MRITE', 'FROM QUESTION TO PAPER', '#b299ff', `
   <ellipse cx="600" cy="600" rx="265" ry="145" fill="none" stroke="url(#accent)" stroke-width="4" transform="rotate(-40 600 600)" opacity=".6"/>
   <g filter="url(#shadow)">
     <rect x="466" y="323" width="300" height="395" rx="28" fill="#403459" stroke="#9d85be" transform="rotate(13 600 520)"/>
@@ -192,7 +192,7 @@ const coolearnMap = scene('KNOWLEDGE, CONNECTED', 'LEARNING GRAPH / CONCEPT', '#
   <circle cx="330" cy="550" r="48" fill="url(#glass)" stroke="#92cbbf"/><circle cx="870" cy="550" r="48" fill="url(#glass)" stroke="#92cbbf"/><circle cx="600" cy="650" r="48" fill="url(#glass)" stroke="#92cbbf"/></g>
   <g font-family="Segoe UI, Arial, sans-serif" text-anchor="middle" fill="#d7e2ea" font-size="18"><text x="600" y="454" fill="#314b47" font-size="40" font-weight="700">AI</text><text x="360" y="317">LEARN</text><text x="840" y="317">PRACTICE</text><text x="330" y="557">MAP</text><text x="870" y="557">REVIEW</text><text x="600" y="657">GROW</text></g>`);
 
-const pptCover = scene('AI PPT', 'FROM DOCUMENT TO PRESENTATION', '#bca7ee', `
+const pptCover = scene('PAPER2PPT', 'FROM DOCUMENT TO PRESENTATION', '#bca7ee', `
   <ellipse cx="600" cy="758" rx="245" ry="42" fill="#ab8bd8" opacity=".25" filter="url(#glow)"/>
   <g filter="url(#shadow)"><rect x="440" y="330" width="425" height="280" rx="30" fill="url(#glass)" stroke="#b9a8d1" transform="rotate(12 650 470)"/>
   <rect x="330" y="382" width="460" height="300" rx="30" fill="url(#silver)" transform="rotate(-10 560 530)"/></g>
@@ -242,7 +242,145 @@ const culturalPoster = scene('LET MEANING TAKE SHAPE', 'CULTURAL DESIGN / CONCEP
   <path d="M519 535H681M519 566H642" stroke="#9c8b91" stroke-width="6" stroke-linecap="round"/>
   ${pill('A VISUAL LANGUAGE OF CULTURE', 665, '#d9b9a0')}`);
 
+const evoFitCover = scene('EVO-FIT', '3D HEALTH AI AGENT', '#7fd9b6', `
+  <ellipse cx="600" cy="760" rx="250" ry="42" fill="#5ab896" opacity=".28" filter="url(#glow)"/>
+  <ellipse cx="600" cy="540" rx="290" ry="135" fill="none" stroke="url(#accent)" stroke-width="3" transform="rotate(-24 600 540)" opacity=".6"/>
+  <g filter="url(#shadow)">
+    <path d="M600 305 805 420V640L600 755 395 640V420Z" fill="url(#glass)" stroke="#8ad9be" stroke-width="2.5"/>
+    <path d="M600 305 805 420 600 535 395 420Z" fill="url(#silver)" opacity=".92"/>
+    <path d="M600 535V755" stroke="#8ad9be" stroke-width="3" opacity=".7"/>
+    <circle cx="600" cy="420" r="46" fill="#182722" stroke="#9be6ca" stroke-width="3"/>
+    <path d="M578 420h15l9-20 12 40 9-20h15" fill="none" stroke="#9be6ca" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g fill="#9be6ca"><circle cx="330" cy="420" r="8"/><circle cx="870" cy="590" r="11"/><circle cx="845" cy="360" r="6"/></g>
+  ${pill('DATA → PROPOSAL → APPROVE', 830, '#7fd9b6')}`, 1000);
+const evoFitFlow = workflow('HUMAN IN THE LOOP', 'CONTEXT / PROPOSAL / APPROVAL', '#7fd9b6', ['LOCAL HEALTH STATE', 'AGENT PROPOSAL', 'USER CONFIRMATION', 'VERSIONED PLAN']);
+const evoFitScene = scene('DUAL SPACE, LOCAL FIRST', 'REAL &amp; DEMO / 3D GYM CONCEPT', '#7fd9b6', `
+  <g filter="url(#shadow)">
+    <rect x="245" y="295" width="325" height="320" rx="30" fill="url(#glass)" stroke="#7fd9b6" stroke-opacity=".55" transform="rotate(-6 407 455)"/>
+    <rect x="630" y="295" width="325" height="320" rx="30" fill="url(#silver)" transform="rotate(6 792 455)"/>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif" text-anchor="middle" font-weight="700">
+    <text x="405" y="385" fill="#9be6ca" font-size="24" letter-spacing="3">REAL</text>
+    <path d="M315 445H495M315 485H455M315 525H480" stroke="#7fd9b6" stroke-opacity=".55" stroke-width="10" stroke-linecap="round"/>
+    <text x="795" y="385" fill="#1e352d" font-size="24" letter-spacing="3">DEMO</text>
+    <path d="M705 445H885M705 485H845M705 525H870" stroke="#53786b" stroke-opacity=".65" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <path d="M565 455H635" stroke="#9be6ca" stroke-width="4" stroke-dasharray="6 8"/>
+  ${pill('INDEXEDDB + THREE.JS SHELL', 665, '#7fd9b6')}`);
+
+const asrCover = scene('CONTEXTUAL ASR', 'CONTROLLED EVALUATION STUDY', '#9fa8f0', `
+  <ellipse cx="600" cy="755" rx="260" ry="40" fill="#7c87db" opacity=".25" filter="url(#glow)"/>
+  <g filter="url(#shadow)">
+    <rect x="285" y="325" width="630" height="390" rx="38" fill="url(#glass)" stroke="#9fa8f0" stroke-opacity=".5" stroke-width="2"/>
+  </g>
+  <g stroke="url(#silver)" stroke-width="10" stroke-linecap="round">
+    <path d="M355 520V520M395 470V570M435 425V615M475 490V550M515 395V645M555 460V580M595 375V665M635 455V585M675 410V630M715 485V555M755 435V605M795 475V565M835 510V530"/>
+  </g>
+  <g fill="#9fa8f0" opacity=".8"><circle cx="515" cy="395" r="7"/><circle cx="595" cy="375" r="8"/><circle cx="675" cy="410" r="7"/></g>
+  ${pill('UNDER DOUBLE-BLIND REVIEW', 830, '#9fa8f0')}`, 1000);
+const asrFlow = workflow('CONTROLLED PROTOCOL', 'EXPOSURE / CONTEXT / DECISION', '#9fa8f0', ['SPEECH CANDIDATES', 'CONTEXT EXPOSURE', 'CONSERVED AUDIT', 'DECISION ANALYSIS']);
+const asrEval = scene('BLIND REVIEW STAGE', 'PROTOCOL CONCEPT / NO RESULTS', '#9fa8f0', `
+  <rect x="265" y="270" width="670" height="350" rx="34" fill="url(#glass)" stroke="#9fa8f0" stroke-opacity=".4" filter="url(#shadow)"/>
+  <g stroke="#d7e2ea" stroke-opacity=".09"><path d="M320 350H880M320 430H880M320 510H880M430 310V580M600 310V580M770 310V580"/></g>
+  <g filter="url(#shadow)">
+    <rect x="355" y="340" width="135" height="205" rx="18" fill="url(#glass)" stroke="#9fa8f0" stroke-opacity=".5"/>
+    <rect x="532" y="340" width="135" height="205" rx="18" fill="url(#silver)"/>
+    <rect x="710" y="340" width="135" height="205" rx="18" fill="url(#glass)" stroke="#9fa8f0" stroke-opacity=".5"/>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif" text-anchor="middle" font-size="18" font-weight="700" letter-spacing="2">
+    <text x="422" y="450" fill="#d7e2ea">INPUT</text>
+    <text x="600" y="450" fill="#252840">AUDIT</text>
+    <text x="777" y="450" fill="#d7e2ea">METRIC</text>
+  </g>
+  ${pill('DETAILS DEFERRED UNTIL ACCEPTANCE', 655, '#9fa8f0')}`);
+
+const healthQuestCover = scene('HEALTH QUEST', 'LOCAL-FIRST / WINDOWS &amp; ANDROID', '#7ac7d9', `
+  <ellipse cx="600" cy="755" rx="235" ry="40" fill="#5da6bd" opacity=".28" filter="url(#glow)"/>
+  <g filter="url(#shadow)">
+    <rect x="445" y="295" width="310" height="445" rx="44" fill="url(#glass)" stroke="#89d3e3" stroke-width="2.5"/>
+    <rect x="478" y="345" width="244" height="340" rx="26" fill="url(#silver)"/>
+    <circle cx="600" cy="485" r="72" fill="#17242b" stroke="#7ac7d9" stroke-width="6"/>
+    <path d="M566 485 591 510 638 458" fill="none" stroke="#96e0f0" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M518 602H682M538 634H662" stroke="#5f7c87" stroke-width="9" stroke-linecap="round"/>
+  </g>
+  ${pill('OFFLINE CORE · NO NETWORK', 830, '#7ac7d9')}`, 1000);
+const healthQuestFlow = workflow('ONE SHARED CORE', 'UI / BRIDGE / PYTHON / SQLITE', '#7ac7d9', ['HTML / WEBVIEW UI', 'CONTROLLED JS BRIDGE', 'STDLIB PYTHON CORE', 'PRIVATE SQLITE WAL']);
+const healthQuestOffline = scene('PRIVATE BY DESIGN', 'ZERO-NETWORK / DUAL PLATFORM', '#7ac7d9', `
+  <g filter="url(#shadow)">
+    <rect x="260" y="290" width="280" height="305" rx="28" fill="url(#glass)" stroke="#7ac7d9" stroke-opacity=".5"/>
+    <rect x="660" y="290" width="280" height="305" rx="28" fill="url(#silver)"/>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif" text-anchor="middle" font-weight="700">
+    <text x="400" y="380" fill="#96e0f0" font-size="24" letter-spacing="2">WINDOWS</text>
+    <text x="400" y="438" fill="#d7e2ea" font-size="19">FastAPI + SQLite</text>
+    <text x="400" y="485" fill="#aebcc4" font-size="16">127.0.0.1 Local</text>
+    <text x="800" y="380" fill="#182a31" font-size="24" letter-spacing="2">ANDROID</text>
+    <text x="800" y="438" fill="#20353d" font-size="19">Chaquopy 17.1</text>
+    <text x="800" y="485" fill="#46606b" font-size="16">v0.2.1 Offline APK</text>
+  </g>
+  <path d="M545 442H655" stroke="#7ac7d9" stroke-width="4" stroke-dasharray="6 8"/>
+  ${pill('SHARED 25-API BUSINESS LOGIC', 655, '#7ac7d9')}`);
+
+const factoryCover = scene('FACTORYVERSE', 'SIMULATE BEFORE DECIDING', '#e2b67b', `
+  <ellipse cx="600" cy="755" rx="265" ry="42" fill="#bf9154" opacity=".26" filter="url(#glow)"/>
+  <g filter="url(#shadow)">
+    <rect x="275" y="435" width="165" height="165" rx="24" fill="url(#glass)" stroke="#e2b67b" stroke-width="2"/>
+    <rect x="518" y="385" width="165" height="215" rx="24" fill="url(#silver)"/>
+    <rect x="760" y="435" width="165" height="165" rx="24" fill="url(#glass)" stroke="#e2b67b" stroke-width="2"/>
+    <path d="M440 518H518M683 518H760" stroke="#e2b67b" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif" text-anchor="middle" font-weight="800" font-size="22">
+    <text x="357" y="525" fill="#f0c994">FIFO</text>
+    <text x="600" y="500" fill="#3a2f22">DES</text>
+    <text x="842" y="525" fill="#f0c994">OUT</text>
+  </g>
+  <path d="M295 360H905" stroke="#e2b67b" stroke-opacity=".35" stroke-width="3" stroke-dasharray="8 10"/>
+  ${pill('DETERMINISTIC BROWSER DES', 830, '#e2b67b')}`, 1000);
+const factoryFlow = workflow('DISPATCH TO REPLAY', 'RULES / ENGINE / EVIDENCE', '#e2b67b', ['FIFO / EDD / SPT RULES', 'DISCRETE EVENT ENGINE', 'BRANCH COMPARISON', 'JSON EVIDENCE &amp; REPLAY']);
+const factoryReplay = scene('REPLAY &amp; COMPARE', 'TIMELINE / WORKER CONCEPT', '#e2b67b', `
+  <rect x="255" y="265" width="690" height="360" rx="34" fill="url(#glass)" stroke="#e2b67b" stroke-opacity=".42" filter="url(#shadow)"/>
+  <g stroke="#d7e2ea" stroke-opacity=".08"><path d="M310 340H890M310 420H890M310 500H890M310 580H890"/></g>
+  <g>
+    <rect x="315" y="318" width="210" height="44" rx="12" fill="url(#silver)"/>
+    <rect x="550" y="318" width="145" height="44" rx="12" fill="#c79b61"/>
+    <rect x="315" y="398" width="150" height="44" rx="12" fill="#9c7b50"/>
+    <rect x="490" y="398" width="275" height="44" rx="12" fill="url(#silver)"/>
+    <rect x="315" y="478" width="290" height="44" rx="12" fill="#c79b61"/>
+    <rect x="630" y="478" width="195" height="44" rx="12" fill="url(#silver)"/>
+    <rect x="380" y="558" width="380" height="44" rx="12" fill="#705a3e" stroke="#e2b67b" stroke-width="2"/>
+  </g>
+  ${pill('TYPESCRIPT · ZERO BACKEND', 660, '#e2b67b')}`);
+
+const gethereCover = scene('GETHERE', 'FAIR MEETUP DECISION AGENT', '#86c9c2', `
+  <ellipse cx="600" cy="755" rx="245" ry="42" fill="#5da69e" opacity=".28" filter="url(#glow)"/>
+  <g stroke="#86c9c2" stroke-width="4" stroke-dasharray="7 10" opacity=".75">
+    <path d="M330 375 600 535M870 375 600 535M365 690 600 535M835 690 600 535"/>
+  </g>
+  <g filter="url(#shadow)">
+    <circle cx="330" cy="375" r="38" fill="url(#glass)" stroke="#86c9c2" stroke-width="3"/>
+    <circle cx="870" cy="375" r="38" fill="url(#glass)" stroke="#86c9c2" stroke-width="3"/>
+    <circle cx="365" cy="690" r="38" fill="url(#glass)" stroke="#86c9c2" stroke-width="3"/>
+    <circle cx="835" cy="690" r="38" fill="url(#glass)" stroke="#86c9c2" stroke-width="3"/>
+    <circle cx="600" cy="535" r="78" fill="url(#silver)"/>
+    <path d="M600 492c-22 0-38 16-38 38 0 27 38 58 38 58s38-31 38-58c0-22-16-38-38-38Zm0 51a13 13 0 1 1 0-26 13 13 0 0 1 0 26Z" fill="#234340"/>
+  </g>
+  ${pill('GEOCODE → CENTROID → ROUTE', 830, '#86c9c2')}`, 1000);
+const gethereFlow = workflow('AGENT TOOL CHAIN', 'MAP API / COMMUTE FAIRNESS', '#86c9c2', ['GEOCODE ORIGINS', 'COMPUTE CENTROID', 'SEARCH NEARBY POIS', 'COMPARE COMMUTE ROUTES']);
+const gethereMap = scene('FAIRER FOR EVERYONE', 'MULTI-ORIGIN / ROUTE CONCEPT', '#86c9c2', `
+  <rect x="260" y="265" width="680" height="360" rx="34" fill="url(#glass)" stroke="#86c9c2" stroke-opacity=".42" filter="url(#shadow)"/>
+  <g stroke="#d7e2ea" stroke-opacity=".08"><path d="M320 350H880M320 445H880M320 540H880M430 300V590M600 300V590M770 300V590"/></g>
+  <path d="M370 365Q485 380 600 445M830 365Q715 415 600 445M400 545Q500 515 600 445M810 535Q710 490 600 445" fill="none" stroke="#86c9c2" stroke-width="6" stroke-linecap="round"/>
+  <g fill="#d7e2ea"><circle cx="370" cy="365" r="14"/><circle cx="830" cy="365" r="14"/><circle cx="400" cy="545" r="14"/><circle cx="810" cy="535" r="14"/></g>
+  <circle cx="600" cy="445" r="24" fill="url(#silver)" stroke="#86c9c2" stroke-width="6"/>
+  ${pill('EXPLAINABLE GROUP RECOMMENDATIONS', 660, '#86c9c2')}`);
+
 const files = {
+  'evo-fit-cover': evoFitCover, 'evo-fit-flow': evoFitFlow, 'evo-fit-scene': evoFitScene,
+  'asr-research-cover': asrCover, 'asr-research-flow': asrFlow, 'asr-research-eval': asrEval,
+  'health-quest-cover': healthQuestCover, 'health-quest-flow': healthQuestFlow, 'health-quest-offline': healthQuestOffline,
+  'factoryverse-cover': factoryCover, 'factoryverse-flow': factoryFlow, 'factoryverse-replay': factoryReplay,
+  'gethere-cover': gethereCover, 'gethere-flow': gethereFlow, 'gethere-map': gethereMap,
   'wardrobe-cover': wardrobeCover, 'wardrobe-flow': wardrobeFlow, 'wardrobe-library': wardrobeLibrary,
   'modeling-cover': modelingCover, 'modeling-flow': modelingFlow, 'modeling-data': modelingData,
   'quartus-cover': quartusCover, 'quartus-flow': quartusFlow, 'quartus-wave': quartusWave,
